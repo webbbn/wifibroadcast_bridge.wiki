@@ -2,7 +2,7 @@
 `gst-launch-1.0 -v udpsrc port=5600 ! h264parse ! queue ! matroskamux ! queue leaky=2 ! tcpserversink port=7001 host=0.0.0.0 recover-policy=keyframe sync-method=latest-keyframe`
 
 ### Stream an Insta360 Air to UDP
-`ffmpeg -r 30 -copytb 0 -f v4l2 -vcodec h264 -s 2560x1280 -i /dev/video0 -movflags empty_mov -frag_duration 60000 -vcodec copy -f h264 udp://localhost:5602`
+`ffmpeg -r 30 -copytb 0 -f v4l2 -vcodec h264 -s 2560x1280 -i /dev/video0 -vcodec copy -f h264 udp://127.0.0.1:5602`
 
 ### Stream an Insta360 Air to UDP using gstreamer
 `gst-launch-1.0 v4l2src device=/dev/video0 ! video/x-h264,width=2560,height=1280,framerate=30/1 ! h264parse config-interval=3 ! rtph264pay ! udpsink host=127.0.0.1 port=5602`
