@@ -22,6 +22,7 @@ This section describes how to create a modified database if required to achieve 
 ### Unpack the files
 
 `tar xfv crda-4.14.tar.gz `
+
 `tar xfv wireless-regdb-master-2019-06-03.tar.gz`
 
 ### Change the restrictions
@@ -33,17 +34,21 @@ The file is in: `./wireless-regdb-master-2019-06-03/db.txt`
 ### Rebuild the regulatory database
 
 `cd wireless-regdb-master-2019-06-03/`
+
 `make`
 
 ### Backup the current set of database files (just in case)
 
 `cp /lib/firmware/regulatory.db /lib/firmware/regulatory.db-backup`
+
 `cp /lib/firmware/regulatory.db.p7s /lib/firmware/regulatory.db.p7s-backup`
+
 `cp /lib/crda/regulatory.bin /lib/crda/regulatory.bin-backup`
 
 ### Apply the modifications
 
 `cp regulatory.db regulatory.db.p7s /lib/firmware/`
+
 `cp regulatory.bin /lib/crda/`
 
 ## Sign and validate
@@ -61,6 +66,7 @@ Replace
 Replace the setting of the REG_BIN variable in Makefile with `/lib/crda/regulatory.bin`
 
 `make`
+
 `make install`
 
 ### Reboot and test
@@ -68,5 +74,7 @@ Replace the setting of the REG_BIN variable in Makefile with `/lib/crda/regulato
 Reboot the machine and test by changing the wifi power level:
 
 `ifconfig <device> down`
+
 `iw dev <device> set txpower fixed 2500`
+
 `ifconfig <device> up`
