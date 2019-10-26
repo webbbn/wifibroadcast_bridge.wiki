@@ -17,6 +17,7 @@ This section describes how to create a modified database if required to achieve 
 ### Download the packages required to rebuild the regulatory database
 
 `wget https://git.kernel.org/pub/scm/linux/kernel/git/sforshee/wireless-regdb.git/snapshot/wireless-regdb-master-2019-06-03.tar.gz`
+
 `wget https://git.kernel.org/pub/scm/linux/kernel/git/mcgrof/crda.git/snapshot/crda-4.14.tar.gz`
 
 ### Unpack the files
@@ -54,6 +55,7 @@ The file is in: `./wireless-regdb-master-2019-06-03/db.txt`
 ## Sign and validate
 
 `cp *.pub.pem ../crda-4.14/pubkeys`
+
 `cp /lib/crda/pubkeys/*@*pub.pem ../crda-4.14/pubkeys/`
 
 ## Fix the install for Ubuntu
@@ -63,11 +65,9 @@ Replace
 
 `cd ../crda-4.14/`
 
-Replace the setting of the REG_BIN variable in Makefile with `/lib/crda/regulatory.bin`
+`make REG_BIN=/lib/crda/regulatory.bin`
 
-`make`
-
-`make install`
+`make REG_BIN=/lib/crda/regulatory.bin install`
 
 ### Reboot and test
 
